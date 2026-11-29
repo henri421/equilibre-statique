@@ -36,6 +36,7 @@ import { messageDErreur, rendreResultat, tableauProfil, verdictsHtml } from './v
 import { OPTIONS_EDITION, dessinSaisie, vueDeSaisie } from './dessin';
 import { STYLES_TRACE, resultatEnCsv } from './export';
 import { noteDuCalcul } from './note';
+import { TYPE_XLSX, classeurDuCalcul, fichierExcel } from './excel';
 import {
   abandonner,
   appliquer,
@@ -404,6 +405,21 @@ function traiterBouton(c: HTMLElement, action: string): void {
   if (dernier === null) return montrerErreur(textes().messages.rienAExporter);
   if (action === 'exporter-schema') telecharger('equilibre-schema.svg', svgAutonome(dernier.svg, STYLES_TRACE), 'image/svg+xml;charset=utf-8');
   else if (action === 'exporter-csv') telecharger('equilibre-resultats.csv', resultatEnCsv(dernier.resultat), 'text/csv;charset=utf-8');
+  else if (action === 'exporter-excel') {
+    try {
+      const classeur = classeurDuCalcul(dernier.donnees, dernier.resultat, dernier.profil, {
+        titre: exige<HTMLElement>('header h1').textContent ?? 'equilibre-statique',
+        projet: champProjet.value,
+        element: champElement.value,
+        date: new Date().toISOString().slice(0, 10),
+        annexe: dernier.annexe,
+      });
+      const f = fichierExcel(classeur);
+      telecharger(f.nom, f.octets, TYPE_XLSX);
+    } catch (e) {
+      montrerErreur(messageDErreur(e));
+    }
+  }
   else if (action === 'exporter-note' || action === 'exporter-note-pdf') {
     const noteCalc = noteDuCalcul(
       dernier.profil,

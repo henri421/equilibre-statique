@@ -6,6 +6,7 @@
  */
 
 export { profilRecommande, verifierProfil, type JeuEquilibre, type ProfilEquilibre, type ValeurSourcee } from './profil';
+export { classeurEquilibre } from './formules';
 export {
   actionsElementaires,
   verifierEquilibre,

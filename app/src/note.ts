@@ -84,7 +84,7 @@ export function tableauAnnexe(p: ProfilEquilibre, a: AnnexeNationale): ElementNo
 }
 
 /** Normes du cartouche quand l'annexe luxembourgeoise est retenue. */
-const NORMES_LU = 'ILNAS-EN 1990/AN-LU:2020, ILNAS-EN 1997-1/AN-LU:2020';
+export const NORMES_LU = 'ILNAS-EN 1990/AN-LU:2020, ILNAS-EN 1997-1/AN-LU:2020';
 
 /** Synthese des verifications, comme a l'ecran. */
 export function tableauSyntheseNote(r: ResultatEquilibre): ElementNote {
