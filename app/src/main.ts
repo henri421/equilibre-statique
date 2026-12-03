@@ -53,6 +53,7 @@ import {
 import { chargesHtml, elementChoisiHtml, tableSegmentsHtml } from './form';
 import { textes } from './textes';
 import './style.css';
+import { brancherColonnes, langueCourante } from 'aedificium-ui';
 
 definirLangue(langueDuDocument(document));
 
@@ -547,6 +548,25 @@ barre = brancherFeuilles({
 
 toutRedessiner();
 synchroniserSelection();
+
+/**
+ * Colonnes redimensionnables (aedificium-ui) : la saisie, le dessin et les resultats se partagent la largeur au
+ * gre de l'utilisateur, largeurs gardees dans ce navigateur, double-clic pour revenir
+ * aux largeurs par defaut. Seulement au-dessus de 75rem ; en dessous, la feuille de
+ * style empile les colonnes et rien n'est applique.
+ */
+const grille = document.querySelector('main');
+if (grille instanceof HTMLElement) {
+  brancherColonnes(grille, {
+    cle: 'equilibre-statique',
+    minimums: [320, 320, 256],
+    actifSi: '(min-width: 75.01rem)',
+    libelle:
+      langueCourante() === 'en'
+        ? 'Drag to resize the columns; double-click: default widths'
+        : 'Tirer pour redimensionner les colonnes ; double-clic : largeurs par défaut',
+  });
+}
 
 // Hors navigateur (tests), pas de service worker.
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
