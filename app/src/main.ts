@@ -54,6 +54,8 @@ import { chargesHtml, elementChoisiHtml, tableSegmentsHtml } from './form';
 import { textes } from './textes';
 import './style.css';
 import { brancherColonnes, langueCourante } from 'aedificium-ui';
+import { brancherAides } from 'aedificium-ui';
+import { aide } from './aides';
 
 definirLangue(langueDuDocument(document));
 
@@ -71,6 +73,10 @@ function exige<T extends Element>(selecteur: string): T {
 }
 
 const formulaire = exige<HTMLFormElement>('#formulaire');
+
+// Infobulles d'aide des champs (aedificium-ui) : survol du libelle, focus au clavier, toucher.
+// Delegation sur la racine : les listes regenerees gardent leur aide.
+brancherAides(formulaire, aide);
 const sectionDessin = exige<HTMLElement>('#dessin');
 const sectionSorties = exige<HTMLElement>('#sorties');
 const zones = {

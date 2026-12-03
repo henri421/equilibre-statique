@@ -39,9 +39,9 @@
         <form id="formulaire" autocomplete="off">
           <fieldset>
             <legend>Examples and model</legend>
-            <label><span>Start from an example</span><select data-role="exemple"></select></label>
-            <label><span>&mu;<sub>d</sub>, design friction coefficient at the base</span><input type="text" inputmode="decimal" data-fixe="mu" /></label>
-            <label><span>Depth taken into account (m)</span><input type="text" inputmode="decimal" data-fixe="profondeur" /></label>
+            <label><span data-aide="exemple">Start from an example</span><select data-role="exemple"></select></label>
+            <label><span data-aide="mu">&mu;<sub>d</sub>, design friction coefficient at the base</span><input type="text" inputmode="decimal" data-fixe="mu" /></label>
+            <label><span data-aide="profondeur">Depth taken into account (m)</span><input type="text" inputmode="decimal" data-fixe="profondeur" /></label>
             <div class="boutons"><button type="button" data-action="enregistrer">Save (JSON)</button></div>
             <label class="large fichier"><span>Open a model</span><input type="file" accept="application/json,.json" data-role="ouvrir" /></label>
           </fieldset>
@@ -55,9 +55,9 @@
 
           <fieldset>
             <legend>Base</legend>
-            <label><span>x<sub>g</sub>, left edge (m)</span><input type="text" inputmode="decimal" data-fixe="xg" /></label>
-            <label><span>x<sub>d</sub>, right edge (m)</span><input type="text" inputmode="decimal" data-fixe="xd" /></label>
-            <label><span>z<sub>b</sub>, level of the base (m)</span><input type="text" inputmode="decimal" data-fixe="zb" /></label>
+            <label><span data-aide="xg">x<sub>g</sub>, left edge (m)</span><input type="text" inputmode="decimal" data-fixe="xg" /></label>
+            <label><span data-aide="xd">x<sub>d</sub>, right edge (m)</span><input type="text" inputmode="decimal" data-fixe="xd" /></label>
+            <label><span data-aide="zb">z<sub>b</sub>, level of the base (m)</span><input type="text" inputmode="decimal" data-fixe="zb" /></label>
           </fieldset>
 
           <fieldset>
@@ -66,20 +66,20 @@
               The factors are pre-filled by the chosen National Annex. Each one stays editable: a changed value is marked
               “value imposed by the user” in the note.
             </p>
-            <label><span>National Annex</span><select data-role="annexe"></select></label>
+            <label><span data-aide="annexe">National Annex</span><select data-role="annexe"></select></label>
             <p class="avertissement" data-role="bandeau-annexe" hidden></p>
-            <label class="mini"><span>&gamma;<sub>G,dst</sub>, overturning (Table A1.2(A))</span><input type="text" inputmode="decimal" data-coef="equ.gG_dst" /></label>
-            <label class="mini"><span>&gamma;<sub>G,stb</sub>, overturning (Table A1.2(A))</span><input type="text" inputmode="decimal" data-coef="equ.gG_stb" /></label>
-            <label class="mini"><span>&gamma;<sub>Q,dst</sub>, overturning (Table A1.2(A))</span><input type="text" inputmode="decimal" data-coef="equ.gQ_dst" /></label>
-            <label class="mini"><span>&gamma;<sub>Q,stb</sub>, overturning (Table A1.2(A))</span><input type="text" inputmode="decimal" data-coef="equ.gQ_stb" /></label>
-            <label class="mini"><span>&gamma;<sub>G,dst</sub>, sliding (Table A1.2(B))</span><input type="text" inputmode="decimal" data-coef="glissement.gG_dst" /></label>
-            <label class="mini"><span>&gamma;<sub>G,stb</sub>, sliding (Table A1.2(B))</span><input type="text" inputmode="decimal" data-coef="glissement.gG_stb" /></label>
-            <label class="mini"><span>&gamma;<sub>Q,dst</sub>, sliding (Table A1.2(B))</span><input type="text" inputmode="decimal" data-coef="glissement.gQ_dst" /></label>
-            <label class="mini"><span>&gamma;<sub>Q,stb</sub>, sliding (Table A1.2(B))</span><input type="text" inputmode="decimal" data-coef="glissement.gQ_stb" /></label>
-            <label class="mini"><span>&gamma;<sub>G,dst</sub>, uplift (EN 1997-1, Table A.15)</span><input type="text" inputmode="decimal" data-coef="upl.gG_dst" /></label>
-            <label class="mini"><span>&gamma;<sub>G,stb</sub>, uplift (EN 1997-1, Table A.15)</span><input type="text" inputmode="decimal" data-coef="upl.gG_stb" /></label>
-            <label class="mini"><span>&gamma;<sub>Q,dst</sub>, uplift (EN 1997-1, Table A.15)</span><input type="text" inputmode="decimal" data-coef="upl.gQ_dst" /></label>
-            <label class="mini"><span>&gamma;<sub>Q,stb</sub>, uplift (EN 1997-1, Table A.15)</span><input type="text" inputmode="decimal" data-coef="upl.gQ_stb" /></label>
+            <label class="mini"><span data-aide="equ.gG_dst">&gamma;<sub>G,dst</sub>, overturning (Table A1.2(A))</span><input type="text" inputmode="decimal" data-coef="equ.gG_dst" /></label>
+            <label class="mini"><span data-aide="equ.gG_stb">&gamma;<sub>G,stb</sub>, overturning (Table A1.2(A))</span><input type="text" inputmode="decimal" data-coef="equ.gG_stb" /></label>
+            <label class="mini"><span data-aide="equ.gQ_dst">&gamma;<sub>Q,dst</sub>, overturning (Table A1.2(A))</span><input type="text" inputmode="decimal" data-coef="equ.gQ_dst" /></label>
+            <label class="mini"><span data-aide="equ.gQ_stb">&gamma;<sub>Q,stb</sub>, overturning (Table A1.2(A))</span><input type="text" inputmode="decimal" data-coef="equ.gQ_stb" /></label>
+            <label class="mini"><span data-aide="glissement.gG_dst">&gamma;<sub>G,dst</sub>, sliding (Table A1.2(B))</span><input type="text" inputmode="decimal" data-coef="glissement.gG_dst" /></label>
+            <label class="mini"><span data-aide="glissement.gG_stb">&gamma;<sub>G,stb</sub>, sliding (Table A1.2(B))</span><input type="text" inputmode="decimal" data-coef="glissement.gG_stb" /></label>
+            <label class="mini"><span data-aide="glissement.gQ_dst">&gamma;<sub>Q,dst</sub>, sliding (Table A1.2(B))</span><input type="text" inputmode="decimal" data-coef="glissement.gQ_dst" /></label>
+            <label class="mini"><span data-aide="glissement.gQ_stb">&gamma;<sub>Q,stb</sub>, sliding (Table A1.2(B))</span><input type="text" inputmode="decimal" data-coef="glissement.gQ_stb" /></label>
+            <label class="mini"><span data-aide="upl.gG_dst">&gamma;<sub>G,dst</sub>, uplift (EN 1997-1, Table A.15)</span><input type="text" inputmode="decimal" data-coef="upl.gG_dst" /></label>
+            <label class="mini"><span data-aide="upl.gG_stb">&gamma;<sub>G,stb</sub>, uplift (EN 1997-1, Table A.15)</span><input type="text" inputmode="decimal" data-coef="upl.gG_stb" /></label>
+            <label class="mini"><span data-aide="upl.gQ_dst">&gamma;<sub>Q,dst</sub>, uplift (EN 1997-1, Table A.15)</span><input type="text" inputmode="decimal" data-coef="upl.gQ_dst" /></label>
+            <label class="mini"><span data-aide="upl.gQ_stb">&gamma;<sub>Q,stb</sub>, uplift (EN 1997-1, Table A.15)</span><input type="text" inputmode="decimal" data-coef="upl.gQ_stb" /></label>
           </fieldset>
 
           <fieldset>

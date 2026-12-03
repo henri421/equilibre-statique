@@ -10,6 +10,7 @@ import { echapper, notationHtml } from 'aedificium-ui';
 import type { Choix } from './edition';
 import type { LigneCharge, LigneSegment, Saisie, TypeCharge } from './modele';
 import { textes } from './textes';
+import { attributAide } from './aides';
 
 function champ(liste: string, i: number, nom: string, valeur: string, largeur = ''): string {
   return `<input type="text" inputmode="decimal" class="${largeur}" data-liste="${liste}" data-index="${i}" data-champ="${nom}" value="${echapper(valeur)}" aria-label="${nom}" />`;
@@ -24,6 +25,9 @@ const CHAMPS_CHARGE: Record<TypeCharge, [keyof LigneCharge, string][]> = {
   lineaire: [['xa', 'x_A'], ['za', 'z_A'], ['xb', 'x_B'], ['zb', 'z_B'], ['qa', 'q_A'], ['qb', 'q_B']],
   moment: [['M', 'M ↺ (kN.m)']],
 };
+
+/** Cle d'aide d'un libelle de charge : le point B reste distinct de la cote de la base (zb). */
+const cleAideCharge = (k: string): string => (k === 'zb' ? 'zfin' : k);
 
 /** Libelle d'un type de charge, jamais son identifiant. */
 const libelleType = (t: TypeCharge): string => textes().form.types[t];
@@ -54,9 +58,9 @@ export function tableSegmentsHtml(s: Saisie, c: Choix): string {
     )
     .join('');
   return (
-    '<table class="actions"><thead><tr><th>Id</th>' +
-    ['x_1', 'z_1', 'x_2', 'z_2'].map((t) => `<th>${notationHtml(t)}</th>`).join('') +
-    `<th>e (m)</th><th>${notationHtml('gamma (kN/m3)')}</th><th></th></tr></thead>` +
+    '<table class="actions"><thead><tr><th' + attributAide('id') + '>Id</th>' +
+    ([['x_1', 'x1'], ['z_1', 'z1'], ['x_2', 'x2'], ['z_2', 'z2']] as const).map(([t, cle]) => `<th${attributAide(cle)}>${notationHtml(t)}</th>`).join('') +
+    `<th${attributAide('e')}>e (m)</th><th${attributAide('gamma')}>${notationHtml('gamma (kN/m3)')}</th><th></th></tr></thead>` +
     `<tbody>${lignes}</tbody></table>`
   );
 }
@@ -68,7 +72,7 @@ export function chargesHtml(s: Saisie, c: Choix): string {
       const nature = `<select data-liste="charges" data-index="${i}" data-champ="nature" aria-label="nature">${['G', 'Q'].map((n) => `<option${n === ch.nature ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
       const direction = ch.type === 'lineaire' ? selectDirection(i, ch) : '';
       const champs = CHAMPS_CHARGE[ch.type]
-        .map(([k, lib]) => `<label class="mini"><span>${notationHtml(lib)}</span>${champ('charges', i, k, String(ch[k]))}</label>`)
+        .map(([k, lib]) => `<label class="mini"><span${attributAide(cleAideCharge(k))}>${notationHtml(lib)}</span>${champ('charges', i, k, String(ch[k]))}</label>`)
         .join('');
       return (
         `<div class="ligne-charge${estChoisi(c, 'charges', i) ? ' choisi' : ''}" data-choix="charges:${i}">` +
@@ -108,10 +112,10 @@ export function elementChoisiHtml(s: Saisie, c: Choix): string {
   const direction = ch.type === 'lineaire' ? selectDirection(c.index, ch) : '';
   const debut = ch.type === 'moment' ? ['x', 'z'] : [];
   const champs = (debut as (keyof LigneCharge)[])
-    .map((k) => `<label class="mini"><span>${notationHtml(String(k))}</span>${champ('charges', c.index, k, String(ch[k]))}</label>`)
+    .map((k) => `<label class="mini"><span${attributAide(cleAideCharge(String(k)))}>${notationHtml(String(k))}</span>${champ('charges', c.index, k, String(ch[k]))}</label>`)
     .join('') +
     CHAMPS_CHARGE[ch.type]
-      .map(([k, lib]) => `<label class="mini"><span>${notationHtml(lib)}</span>${champ('charges', c.index, k, String(ch[k]))}</label>`)
+      .map(([k, lib]) => `<label class="mini"><span${attributAide(cleAideCharge(k))}>${notationHtml(lib)}</span>${champ('charges', c.index, k, String(ch[k]))}</label>`)
       .join('');
   return (
     `<legend>${t.choisiCharge(echapper(ch.id), libelleType(ch.type))}</legend>` + nature + direction + champs
